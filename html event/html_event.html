@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geolocation API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<main class="app">
+    <section class="card" aria-labelledby="pageTitle">
+        <header class="card-header">
+            <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+            </div>
+            <h1 id="pageTitle">Geolocation API</h1>
+            <p class="subtitle">Retrieve your current coordinates or track your position live.</p>
+        </header>
+
+        <div class="controls">
+            <button id="getLocationBtn" class="btn btn-primary" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+                </svg>
+                <span>Get My Location</span>
+            </button>
+
+            <button id="watchBtn" class="btn btn-secondary" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"></polygon>
+                </svg>
+                <span id="watchBtnLabel">Track Live</span>
+            </button>
+        </div>
+
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+            <span class="status-indicator" aria-hidden="true"></span>
+            <p id="result">Click the button to get your location.</p>
+        </div>
+
+        <div id="locationPanel" class="location-panel" hidden>
+            <div class="coord-grid">
+                <div class="coord-card">
+                    <span class="coord-label">Latitude</span>
+                    <span id="latitude" class="coord-value">—</span>
+                </div>
+                <div class="coord-card">
+                    <span class="coord-label">Longitude</span>
+                    <span id="longitude" class="coord-value">—</span>
+                </div>
+                <div class="coord-card">
+                    <span class="coord-label">Accuracy</span>
+                    <span id="accuracy" class="coord-value">—</span>
+                </div>
+                <div class="coord-card">
+                    <span class="coord-label">Altitude</span>
+                    <span id="altitude" class="coord-value">—</span>
+                </div>
+            </div>
+
+            <div class="meta-row">
+                <span id="extraMeta"></span>
+                <span id="timestamp"></span>
+            </div>
+
+            <div class="action-bar">
+                <button id="copyBtn" class="btn btn-secondary btn-small" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span id="copyBtnLabel">Copy Coords</span>
+                </button>
+
+                <a id="mapLink" class="btn btn-secondary btn-small" href="#" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                    <span>Open in Maps</span>
+                </a>
+
+                <button id="clearBtn" class="btn btn-ghost btn-small" type="button">
+                    <span>Clear</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <p class="privacy-note">Your coordinates stay in your browser and are never sent to any server.</p>
+</main>
+
+</body>
+</html>
